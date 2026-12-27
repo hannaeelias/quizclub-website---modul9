@@ -59,17 +59,20 @@ const server = http.createServer(function (req, res) {
 
   if (url.pathname == '/') {
     let html = kop('Quizavond december');
+    let w = winnaar(data);
     html += '<h1>Quizavond december</h1>';
     html += '<table><tr><th>Naam</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th><th>Medaille</th></tr>';
     for (let i = 0; i < data.length; i++) {
       let p = data[i];
       let t = getTot(p);
       let kleur = t >= 20 ? 'groen' : 'rood';
-      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + p.r1 + '</td><td>' + p.r2 +
+      let naam = p === w
+        ? '<span class="winner-name"><span class="crown" aria-label="Winnaar">👑</span><span>' + p.naam + '</span></span>'
+        : p.naam;
+      html += '<tr class="' + kleur + '"><td>' + naam + '</td><td>' + p.r1 + '</td><td>' + p.r2 +
         '</td><td>' + t + '</td><td>' + medaille(t) + '</td></tr>';
     }
     html += '</table>';
-    let w = winnaar(data);
     html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
     html += '<p>Geslaagd: ' + aantalGeslaagden(data) + ' van ' + data.length + '</p>';
     html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
