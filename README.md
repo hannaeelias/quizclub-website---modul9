@@ -41,6 +41,26 @@ node --env-file=.env app.js
 
 ga dan naar http://localhost:3000
 
+## testen
+
+Run de bestaande tests met:
+
+```
+node tests/test.js
+```
+
+De tests controleren onder andere totaalscores, medailles, winnaars, geslaagde spelers en gemiddelden.
+
+## AI-gebruik
+
+GitHub Copilot in VS Code is gebruikt als programmeerassistent. Het AI-hulpje heeft geholpen bij:
+
+- het toevoegen van een licht/donker-knop in de navigatie;
+- het onthouden van de gekozen kleurmodus in de browser;
+- het toevoegen van een gouden tekstkleur met glow-effect voor de winnaar.
+
+De voorgestelde wijzigingen zijn door de ontwikkelaar gecontroleerd. Jonas' score in `scores.json` is ongewijzigd gebleven.
+
 ## regels van de quiz
 
 - 2 rondes, elke ronde 0 tot en met 20 punten

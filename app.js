@@ -27,8 +27,26 @@ function leesArchief() {
 
 function kop(titel) {
   return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + titel +
-    '</title><link rel="stylesheet" href="/style.css"></head><body>' +
-    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a></nav>';
+    '</title><link rel="stylesheet" href="/style.css">' +
+    '<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}</script>' +
+    '</head><body>' +
+    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a>' +
+    '<button type="button" id="theme-toggle" aria-label="Schakel donker thema in">Donkere modus</button></nav>' +
+    '<script>' +
+    'const themeToggle = document.getElementById("theme-toggle");' +
+    'function updateThemeButton() {' +
+    '  const dark = document.documentElement.dataset.theme === "dark";' +
+    '  themeToggle.textContent = dark ? "Lichte modus" : "Donkere modus";' +
+    '  themeToggle.setAttribute("aria-label", dark ? "Schakel licht thema in" : "Schakel donker thema in");' +
+    '}' +
+    'themeToggle.addEventListener("click", function () {' +
+    '  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";' +
+    '  document.documentElement.dataset.theme = nextTheme;' +
+    '  try { localStorage.setItem("theme", nextTheme); } catch (e) {}' +
+    '  updateThemeButton();' +
+    '});' +
+    'updateThemeButton();' +
+    '</script>';
 }
 
 function voet() {

@@ -1,8 +1,19 @@
 body { font-family: Arial, sans-serif; margin: 40px; background: #fafafa; color: #222; }
-nav a { margin-right: 16px; }
+nav { display: flex; align-items: center; gap: 16px; }
+nav a { margin-right: 0; }
+#theme-toggle { cursor: pointer; padding: 6px 10px; border: 1px solid #aaa; border-radius: 4px; background: #fff; color: #222; }
 table { border-collapse: collapse; margin: 20px 0; }
 th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
 .groen { background: #dff5e1; }
 .rood { background: #fbe0e0; }
-.winnaar { font-weight: bold; font-size: 20px; }
+.winnaar { font-weight: bold; font-size: 20px; color: #d4af37; text-shadow: 0 0 2px #fff2a8, 0 0 6px #d4af37, 0 0 10px rgba(212, 175, 55, 0.8); }
 footer { margin-top: 40px; color: #888; font-size: 12px; }
+
+html[data-theme="dark"] body { background: #111827; color: #f5f5f5; }
+html[data-theme="dark"] nav a { color: #93c5fd; }
+html[data-theme="dark"] table { color: #222; }
+html[data-theme="dark"] th, html[data-theme="dark"] td { border-color: #4b5563; }
+html[data-theme="dark"] .groen { background: #214d2a; color: #eaffed; }
+html[data-theme="dark"] .rood { background: #633; color: #fff0f0; }
+html[data-theme="dark"] footer { color: #aab4c3; }
+html[data-theme="dark"] #theme-toggle { background: #374151; color: #fff; border-color: #6b7280; }
