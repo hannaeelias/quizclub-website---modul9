@@ -3,6 +3,7 @@ import {
   medaille,
   winnaar,
   aantalGeslaagden,
+  nietGeslaagd,
   gemiddelde
 } from '../stats.js';
 
@@ -58,4 +59,14 @@ check(
     { r1: 6, r2: 4 }
   ]),
   20
+);
+
+check(
+  'niet geslaagden zijn spelers onder 20 punten',
+  nietGeslaagd([
+    { naam: 'Geslaagd', r1: 10, r2: 10 },
+    { naam: 'Niet geslaagd', r1: 19, r2: 0 },
+    { naam: 'Ook geslaagd', r1: 15, r2: 10 }
+  ]).map(p => p.naam).join(', '),
+  'Niet geslaagd'
 );

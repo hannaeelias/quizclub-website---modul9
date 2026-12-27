@@ -33,6 +33,14 @@ export function aantalGeslaagden(lijst) {
   return geslaagd;
 }
 
+export function nietGeslaagd(lijst) {
+  let verliezers = [];
+  for (let i = 0; i < lijst.length; i++) {
+    if (getTot(lijst[i]) < 20) verliezers.push(lijst[i]);
+  }
+  return verliezers;
+}
+
 export function gemiddelde(lijst) {
   let s = 0;
   for (let i = 0; i < lijst.length; i++) {

@@ -2,7 +2,7 @@
 // alles staat hier, dan moet je niet zoeken
 import http from 'http';
 import fs from 'fs';
-import { getTot, medaille, winnaar, aantalGeslaagden, gemiddelde } from './stats.js';
+import { getTot, medaille, winnaar, aantalGeslaagden, nietGeslaagd, gemiddelde } from './stats.js';
 
 const SITE_CODE = process.env.SITE_CODE;
 if (!SITE_CODE) {
@@ -73,6 +73,19 @@ const server = http.createServer(function (req, res) {
     html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
     html += '<p>Geslaagd: ' + aantalGeslaagden(data) + ' van ' + data.length + '</p>';
     html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
+    let verliezers = nietGeslaagd(data);
+    html += '<aside class="loser-corner" aria-label="Verliezershoek">';
+    html += '<h2>Verliezershoek</h2>';
+    if (verliezers.length == 0) {
+      html += '<p>Niemand - iedereen is geslaagd!</p>';
+    } else {
+      html += '<ul>';
+      for (let i = 0; i < verliezers.length; i++) {
+        html += '<li>' + verliezers[i].naam + ' (' + getTot(verliezers[i]) + ')</li>';
+      }
+      html += '</ul>';
+    }
+    html += '</aside>';
     // confetti voor de winnaar!!
     html += '<script src="/lib/confetti.js"></script><script>feestregen();</script>';
     html += voet();
